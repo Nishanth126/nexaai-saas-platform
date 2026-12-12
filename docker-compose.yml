@@ -1,0 +1,19 @@
+services:
+  api:
+    build: ./backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - appdata:/data
+    environment:
+      DATABASE_PATH: /data/nexaai.db
+  web:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+volumes:
+  appdata:
